@@ -1,0 +1,203 @@
+/* Reset & global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: url(./Images/background.gif) no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+}
+
+/* Rainbow shine animation */
+@keyframes rainbowShine {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+/* Flashing card animation */
+@keyframes flashCard {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Container Grid */
+.container {
+  margin-top: 40px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Card Base + Rainbow Shine */
+.card,
+.card-ivysaur,
+.card-charizard,
+.card-charmender,
+.card-charmelon,
+.card-pidgey,
+.card-pikachu,
+.card-raichu,
+.card-sandshrew,
+.card-squirtle,
+.card-venusaur,
+.card-bulbasaur,
+.card-wartortle {
+  position: relative;
+  border: 5px solid rgb(207, 207, 207);
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(44, 44, 44, 0.2);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  cursor: pointer;
+  background: radial-gradient(circle, #eee, #ccc);
+  overflow: hidden;
+}
+
+.card::before,
+.card-ivysaur::before,
+.card-charizard::before,
+.card-charmender::before,
+.card-charmelon::before,
+.card-pidgey::before,
+.card-pikachu::before,
+.card-raichu::before,
+.card-sandshrew::before,
+.card-squirtle::before,
+.card-venusaur::before,
+.card-bulbasaur::before,
+.card-wartortle::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    red,
+    orange,
+    yellow,
+    green,
+    blue,
+    indigo,
+    violet,
+    red
+  );
+  background-size: 300% 300%;
+  opacity: 0.1;
+  pointer-events: none;
+  animation: rainbowShine 10s linear infinite;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.card *,
+.card-ivysaur *,
+.card-charizard *,
+.card-charmender *,
+.card-charmelon *,
+.card-pidgey *,
+.card-pikachu *,
+.card-raichu *,
+.card-sandshrew *,
+.card-squirtle *,
+.card-venusaur *,
+.card-bulbasaur *,
+.card-wartortle * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Gradients per card */
+.card-ivysaur {
+  background: radial-gradient(circle, #38b6f5 43%, #516a7a 100%);
+}
+.card-charizard {
+  background: radial-gradient(circle, #f74a36 37%, #ffdd00 100%);
+}
+.card-charmender,
+.card-charmelon {
+  background: radial-gradient(circle, #f74a36 37%, #ffdd00 100%);
+}
+.card-pidgey {
+  background: radial-gradient(circle, #ba6177 26%, #fdffc9 100%);
+}
+.card-pikachu {
+  background: radial-gradient(circle, #ff192c 8%, #fff314 100%);
+}
+.card-raichu,
+.card-sandshrew {
+  background: radial-gradient(circle, #dbb416 41%, #f1e5ac 91%);
+}
+.card-squirtle,
+.card-wartortle {
+  background: radial-gradient(circle, #1268a1 41%, #b8feff 91%);
+}
+.card-venusaur {
+  background: radial-gradient(circle, #485970 41%, #7be382 91%);
+}
+.card-bulbasaur {
+  background: radial-gradient(circle, #12a133 41%, #b8ffc8 91%);
+}
+
+/* Hover: Flashing */
+.card:hover,
+.card-ivysaur:hover,
+.card-charizard:hover,
+.card-charmender:hover,
+.card-charmelon:hover,
+.card-pidgey:hover,
+.card-pikachu:hover,
+.card-raichu:hover,
+.card-sandshrew:hover,
+.card-squirtle:hover,
+.card-venusaur:hover,
+.card-bulbasaur:hover,
+.card-wartortle:hover {
+  animation: flashCard 0.6s ease-in-out;
+}
+
+/* Card Image */
+.card-image,
+.card-image-ivysaur {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Card Text */
+.card-name {
+  margin: 12px 0 8px 0;
+  font-size: 1.5em;
+  color: #fff;
+}
+
+.card-text {
+  font-size: 1em;
+  color: #fff;
+}
